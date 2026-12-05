@@ -682,7 +682,7 @@ var SB_URL = "https://TU-PROYECTO.supabase.co", SB_KEY = "TU_LLAVE_PUBLICABLE";
     $("nl").hidden = !reg;
     $("atitle").textContent = $("asub").textContent = reg ? "Crear cuenta" : "Ingresar";
     $("aswap").textContent = reg ? "Ya tengo cuenta" : "Crear cuenta";
-    $("ahint").textContent = reg ? "Si es la primera cuenta del proyecto, será la del administrador." : "";
+    $("ahint").textContent = reg ? "Tu cuenta será de tipo usuario. El administrador puede cambiar tu rol." : "";
     $("aerr").textContent = ""; $("aform").reset(); $("authov").hidden = false; (reg ? $("an") : $("ae")).focus();
   }
   $("login").addEventListener("click", function(){

@@ -141,7 +141,7 @@ input:focus,select:focus{outline:none;border-color:var(--g600);box-shadow:0 0 0 
 .vd.S,.tile.S{background:#e3f6ea;border-color:#2ea36d;color:#0e4d33}
 .vd.P,.tile.P{background:#fff3dc;border-color:#e8b44f;color:#6b4100}
 .vd.N,.tile.N{background:#fde8e6;border-color:#e07a6f;color:#8a1f15}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
 .tile{text-align:center;padding:16px 8px;border-radius:16px;border:2px solid;animation:pop .45s backwards}
 .tile.N{animation:pop .45s backwards,shake .5s}
 .tile.X{background:#f1f3f2;border-color:#dfe5e1;color:#7b8a80}
@@ -200,6 +200,25 @@ input:focus,select:focus{outline:none;border-color:var(--g600);box-shadow:0 0 0 
 footer{background:var(--g900);color:#cfe7d9;text-align:center;padding:36px 22px;font-size:15px}
 footer b{color:#fff}
 
+/* MÁS ANIMALES */
+.ph.emo{display:grid;place-items:center;background:linear-gradient(145deg,var(--g500),var(--g700))}
+.big-e{font-size:clamp(90px,14vw,140px);animation:bob 3.5s ease-in-out infinite}
+.legal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--g500);border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:15px;color:var(--muted)}
+.legal b{color:var(--g900)}
+@media(max-width:820px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}.tab{flex:none;scroll-snap-align:start}}
+
+/* VARIANTES */
+.vars{margin-top:18px;padding:18px 20px;background:var(--g50);border:1px solid var(--line);border-radius:16px}
+.vars h3{font-size:16px;color:var(--g900);margin-bottom:12px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}
+.vchip{padding:7px 14px;border:2px solid var(--line);border-radius:99px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--g700);cursor:pointer;transition:all .2s}
+.vchip:hover{border-color:var(--g500);transform:translateY(-2px)}
+.vchip.on{background:var(--g600);border-color:var(--g600);color:#fff}
+.vinfo{margin-top:14px;padding:14px 16px;background:#fff;border-left:4px solid var(--g500);border-radius:10px}
+.vinfo.anim{animation:fade .4s}
+.vinfo b{display:block;color:var(--g900)}
+.vinfo p{color:var(--muted);font-size:15px;margin-top:2px}
+
 /* ENTRADA ANIMADA */
 .splash{display:none}
 .js .splash{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 38%,var(--g500),var(--g700) 55%,var(--g900));color:#fff;transition:transform .9s cubic-bezier(.77,0,.18,1),border-radius .9s;overflow:hidden}
@@ -241,7 +260,10 @@ html.lock{overflow:hidden}
  .stats .wrap{grid-template-columns:1fr}
  .panel.on{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr}
- .tiles{grid-template-columns:repeat(2,1fr)}
+ .tiles{grid-template-columns:repeat(3,1fr);gap:8px}
+ .tile{padding:12px 4px}
+ .tile b{font-size:13px}
+ .tile span{font-size:11px}
  .vd{flex-direction:column;text-align:center}
  .lb .pv,.lb .nx{top:auto;bottom:18px;margin:0}
  .ph{position:static;aspect-ratio:16/10}
@@ -299,7 +321,7 @@ html.lock{overflow:hidden}
   <div>
    <span class="tag">🩺 Guía veterinaria para tu hogar</span>
    <h1>Cuida a tu mascota con <em>información clara</em></h1>
-   <p>Descubre qué alimento darle, cuánta cantidad y cómo mantenerla sana. Perros, gatos, conejos, aves, peces y más.</p>
+   <p>Descubre qué alimento darle, cuánta cantidad y cómo mantenerla sana. Perros, gatos, roedores, aves, reptiles, animales de granja y más.</p>
    <div class="btns">
     <a href="#calculadora" class="btn">Calcular su porción</a>
     <a href="#alimentacion" class="btn sec">Ver guía por animal</a>
@@ -319,8 +341,8 @@ html.lock{overflow:hidden}
 
 <div class="stats">
  <div class="wrap">
-  <div class="stat rev"><strong data-n="8">0</strong><span>tipos de animales</span></div>
-  <div class="stat rev"><strong data-n="32">0</strong><span>guías de alimentación y cuidado</span></div>
+  <div class="stat rev"><strong data-n="19">0</strong><span>tipos de animales</span></div>
+  <div class="stat rev"><strong data-n="76">0</strong><span>guías de alimentación y cuidado</span></div>
   <div class="stat rev"><strong data-n="6">0</strong><span>consejos del día</span></div>
  </div>
 </div>
@@ -332,8 +354,12 @@ html.lock{overflow:hidden}
   <div class="calc rev">
    <form id="formCalc" class="card">
     <label>Animal<select id="especie">
-      <option value="perro">🐶 Perro</option><option value="gato">🐱 Gato</option><option value="conejo">🐰 Conejo</option><option value="hamster">🐹 Hámster</option>
-      <option value="cobaya">🐭 Cobaya</option><option value="ave">🦜 Ave</option><option value="pez">🐠 Pez</option><option value="tortuga">🐢 Tortuga</option></select></label>
+      <optgroup label="Mascotas comunes"><option value="perro">🐶 Perro</option><option value="gato">🐱 Gato</option><option value="conejo">🐰 Conejo</option></optgroup>
+      <optgroup label="Roedores y pequeños mamíferos"><option value="hamster">🐹 Hámster</option><option value="cobaya">🐭 Cobaya</option><option value="jerbo">🐁 Jerbo</option><option value="rata">🐀 Rata</option><option value="raton">🐁 Ratón</option><option value="chinchilla">🐿️ Chinchilla</option><option value="huron">🐾 Hurón</option><option value="erizo">🦔 Erizo africano</option></optgroup>
+      <optgroup label="Aves"><option value="ave">🦜 Periquito o canario</option><option value="ninfa">🪶 Ninfa o agapornis</option><option value="gallina">🐔 Gallinas</option><option value="pato">🦆 Patos</option></optgroup>
+      <optgroup label="Peces y reptiles"><option value="pez">🐠 Pez</option><option value="tortuga">🐢 Tortuga</option><option value="reptil">🦎 Gecko o dragón barbudo</option></optgroup>
+      <optgroup label="Animales de granja"><option value="cerdo">🐷 Cerdo miniatura</option><option value="cabra">🐐 Cabra u oveja</option><option value="caballo">🐴 Caballo o burro</option></optgroup>
+    </select></label>
     <label id="lblPeso"><span id="txtPeso">Peso (kg)</span><input type="number" id="peso" min="0.5" max="90" step="0.1" placeholder="Ej: 8.5" required></label>
     <label id="lblEdad">Edad<select id="edad"><option value="cachorro">Cachorro (menos de 1 año)</option><option value="adulto" selected>Adulto</option><option value="senior">Senior (más de 7 años)</option></select></label>
     <label id="lblAct">Actividad<select id="act"><option value="baja">Baja</option><option value="normal" selected>Normal</option><option value="alta">Alta</option></select></label>
@@ -350,6 +376,7 @@ html.lock{overflow:hidden}
  <div class="wrap">
   <h2 class="rev">Guía de alimentación por animal</h2>
   <p class="sub rev">Elige tu mascota y abre cada tema para ver qué darle, en qué cantidad y qué evitar.</p>
+  <div class="legal rev"><span>ℹ️</span><p><b>Tenencia legal.</b> Antes de adquirir cualquier animal, verifica que sea legal tenerlo en tu país o ciudad y que haya sido criado en cautiverio. Algunas especies requieren permisos o están restringidas. Nunca compres ni tomes fauna silvestre (loros, monos, iguanas, tortugas silvestres...): su tenencia es ilegal en muchos países, incluida Colombia. Consulta a la autoridad ambiental o agropecuaria de tu zona.</p></div>
   <div class="tabs rev" id="tabs"></div>
   <div id="paneles" class="rev"></div>
  </div>
@@ -460,8 +487,65 @@ const A=[
  ['Qué darle','Acuáticas: pellets para tortuga, hojas verdes y algo de proteína|Terrestres: hojas verdes, verduras y flores comestibles|Calcio (sepia o suplemento)'],
  ['Porción y horarios','Juveniles: todos los días|Adultas: cada 2 días|Una porción del tamaño de su cabeza'],
  ['Qué evitar','Carne cruda y comida de perro o gato|Lechuga iceberg y alimentos procesados|Mucha fruta (solo como premio)'],
- ['Cuidados','Lámpara UVB y zona caliente para tomar sol|Agua limpia y espacio amplio|Lavarse las manos después de tocarla: pueden portar salmonela']]}
+ ['Cuidados','Lámpara UVB y zona caliente para tomar sol|Agua limpia y espacio amplio|Lavarse las manos después de tocarla: pueden portar salmonela|Verifica que la especie sea legal en tu país y que venga con documentos; nunca tomes tortugas silvestres']]},
+{id:'jerbos',n:'Jerbos',e:'🐁',s:[
+ ['Qué darle','Mezcla de semillas y pellets para jerbo|Heno y ramitas de madera para roer|Verduras frescas en trozos pequeños|Agua fresca en bebedero'],
+ ['Porción y horarios','1 a 2 cucharaditas de mezcla al día|Dar la comida al atardecer, cuando se activan|Verdura fresca 1 o 2 veces por semana'],
+ ['Qué evitar','Chocolate, cítricos, cebolla y ajo|Dulces y comida salada|Exceso de semillas de girasol: engordan'],
+ ['Cuidados','Sustrato profundo para que cave|Baño de arena para su pelaje|Rueda sin barrotes y jaula bien ventilada']]},
+{id:'ratas',n:'Ratas y ratones',e:'🐀',s:[
+ ['Qué darle','Pellets o bloques para roedor (la base)|Verduras y fruta en trozos pequeños|Proteína ocasional: huevo o pollo cocido|Agua fresca'],
+ ['Porción y horarios','Rata: unos 15 a 20 g de pellets al día|Ratón: unos 3 a 5 g al día|Retira la comida fresca que sobre'],
+ ['Qué evitar','Chocolate, cebolla y ajo|Cítricos, sobre todo en machos|Dulces, comida salada y grasosa'],
+ ['Cuidados','Viven mejor en grupo, con otros de su especie|Jaula grande con túneles y juguetes|Revisiones por si hay problemas respiratorios o bultos']]},
+{id:'chinchillas',n:'Chinchillas',e:'🐿️',s:[
+ ['Qué darle','Heno de pasto siempre disponible (la base)|Pellets para chinchilla en poca cantidad|Madera segura para roer|Agua limpia'],
+ ['Porción y horarios','1 a 2 cucharadas de pellets al día|Heno ilimitado|Premios muy ocasionales: hierbas secas para chinchilla'],
+ ['Qué evitar','Fruta fresca y verduras en exceso: les dan diarrea|Frutos secos, semillas grasosas y dulces|Chocolate y comida humana'],
+ ['Cuidados','Baño de polvo de arena especial 2 o 3 veces por semana (nunca en agua)|Lugar fresco: el calor las enferma rápido|Jaula alta con repisas; son más activas de noche']]},
+{id:'hurones',n:'Hurones',e:'🐾',s:[
+ ['Qué darle','Alimento de calidad para hurones, rico en proteína animal|Carne cocida (pollo o pavo) en trocitos, como premio|Agua fresca siempre'],
+ ['Porción y horarios','Comida disponible durante el día en tomas pequeñas|Digieren muy rápido: no los dejes muchas horas sin comer|Premios en poca cantidad'],
+ ['Qué evitar','Azúcar, fruta y dulces: no los digieren bien|Chocolate, lácteos, uvas y pasas|Verduras y cereales como base de su dieta'],
+ ['Cuidados','Vacunas (incluida la del moquillo) y revisiones|Juego fuera de la jaula todos los días, en un espacio seguro|Duermen muchas horas; revisa oídos y uñas con frecuencia']]},
+{id:'erizos',n:'Erizos africanos',e:'🦔',s:[
+ ['Qué darle','Alimento para erizos o croquetas de gato de buena calidad y bajas en grasa|Insectos: gusanos de harina o grillos|Agua fresca'],
+ ['Porción y horarios','1 a 2 cucharadas de croquetas por noche|Unos pocos insectos 2 o 3 veces por semana|Son nocturnos: aliméntalo al anochecer'],
+ ['Qué evitar','Lácteos, frutos secos y uvas|Comida grasosa y chocolate|Alimentos duros o muy grandes para su boca'],
+ ['Cuidados','Temperatura estable y cálida (22 a 26 °C)|Rueda grande y cerrada, sin barrotes|Controla su peso y revisa su piel; su tenencia está restringida en algunos lugares']]},
+{id:'ninfas',n:'Ninfas y agapornis',e:'🪶',s:[
+ ['Qué darle','Mezcla de semillas o pellets para su especie|Verduras de hoja y fruta fresca|Hueso de sepia y agua limpia'],
+ ['Porción y horarios','Ninfa: 1 a 2 cucharadas de mezcla al día|Agapornis: alrededor de 1 cucharada al día|Retira lo fresco que sobre al terminar el día'],
+ ['Qué evitar','Aguacate (tóxico), chocolate y cafeína|Alcohol, sal, cebolla y ajo|Sartenes antiadherentes en la cocina'],
+ ['Cuidados','Jaula amplia y tiempo fuera de ella cada día|Son muy sociales: necesitan compañía y atención|Compra solo aves criadas en cautiverio y con documentos']]},
+{id:'gallinas',n:'Gallinas y patos',e:'🐔',s:[
+ ['Qué darle','Alimento balanceado para aves de corral|Verduras, hojas verdes y granos como complemento|Calcio (conchas molidas) para las ponedoras|Agua limpia siempre'],
+ ['Porción y horarios','Gallina: unos 100 a 120 g de alimento al día|Pato: unos 150 a 200 g al día|Dos comidas, mañana y tarde'],
+ ['Qué evitar','Aguacate, chocolate y café|Papa cruda o verde y frijoles crudos|Comida mohosa, salada o muy procesada'],
+ ['Cuidados','Gallinero seco, ventilado y protegido de depredadores|Baño de tierra para las gallinas; agua para bañarse los patos|Revisa las normas de tu zona para tener aves de corral']]},
+{id:'reptiles',n:'Reptiles',e:'🦎',s:[
+ ['Qué darle','Gecko leopardo: insectos vivos criados para alimento (grillos, cucarachas, gusanos)|Dragón barbudo: insectos, hojas verdes y verduras|Calcio y vitaminas en polvo'],
+ ['Porción y horarios','Gecko leopardo adulto: 5 a 7 insectos cada 2 días|Dragón barbudo adulto: ensalada a diario e insectos 2 o 3 veces por semana|Insectos más pequeños que el espacio entre sus ojos'],
+ ['Qué evitar','Insectos silvestres: pueden traer pesticidas|Luciérnagas: son tóxicas|Lechuga iceberg, aguacate y comida de perro o gato'],
+ ['Cuidados','Terrario con zona caliente y zona fresca|Lámpara UVB para el dragón barbudo|Verifica que la especie sea legal en tu país y que sea criada en cautiverio']]},
+{id:'cerdos',n:'Cerdos miniatura',e:'🐷',s:[
+ ['Qué darle','Alimento balanceado para cerdos miniatura|Verduras como complemento principal|Fruta solo en pequeñas cantidades|Agua limpia siempre'],
+ ['Porción y horarios','Alrededor de 1 a 2% de su peso corporal al día|Repartido en 2 comidas|Esparce la comida o usa juguetes para que la busque y se entretenga'],
+ ['Qué evitar','Chocolate, cebolla, ajo y aguacate|Comida salada, grasosa o procesada|Restos de la mesa y comida de perro'],
+ ['Cuidados','Tienden a engordar: controla su peso|Recorte de pezuñas y revisión veterinaria|Protégelo del sol y del frío; un cerdo miniatura puede superar los 50 kg']]},
+{id:'cabras',n:'Cabras y ovejas',e:'🐐',s:[
+ ['Qué darle','Pasto y heno de buena calidad (la base)|Sales minerales y agua limpia|Concentrado solo según edad y necesidad'],
+ ['Porción y horarios','Forraje: cerca de 2 a 4% de su peso corporal en materia seca al día|Varias comidas o pastoreo durante el día|Cambios de alimento siempre graduales'],
+ ['Qué evitar','Pan, dulces y comida de perro o gato|Aguacate, chocolate y plantas tóxicas (como adelfa o azalea)|Exceso de granos: causa problemas digestivos'],
+ ['Cuidados','Vacunas y desparasitación periódicas|Recorte de pezuñas cada pocas semanas|Son sociales: no los tengas solos; revisa los permisos para animales de granja']]},
+{id:'caballos',n:'Caballos y burros',e:'🐴',s:[
+ ['Qué darle','Forraje (pasto o heno) como base de la dieta|Agua limpia y sal mineral siempre|Concentrado solo si lo pide su trabajo o edad'],
+ ['Porción y horarios','Forraje: cerca de 1.5 a 2% de su peso corporal al día|Varias comidas pequeñas, no una grande|Cambios de alimento siempre graduales'],
+ ['Qué evitar','Pan, dulces y chocolate|Aguacate, cebolla y ajo|Restos de césped cortado y exceso de manzana o zanahoria'],
+ ['Cuidados','Cascos revisados y recortados cada 6 a 8 semanas|Dentista equino y desparasitación anuales|Ejercicio diario y compañía de otro equino']]}
 ];
+const ORD=['perros','gatos','conejos','hamsters','cobayas','jerbos','ratas','chinchillas','hurones','erizos','aves','ninfas','gallinas','peces','tortugas','reptiles','cerdos','cabras','caballos'];
+A.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const TIPS=['Cambia el alimento poco a poco, mezclándolo durante 7 días.','Pesa a tu mascota cada mes para ajustar la porción.','Los premios no deben pasar del 10% de la comida diaria.','Lava el plato de agua y comida todos los días.','Los gatos prefieren varias porciones pequeñas a una grande.','Un paseo corto después de comer ayuda a la digestión del perro.'];
 const FE={perro:{cachorro:2,adulto:1.6,senior:1.2},gato:{cachorro:2.5,adulto:1.2,senior:1.1}}, FA={baja:.85,normal:1,alta:1.2}, KCAL_G=3.6;
 
@@ -478,11 +562,38 @@ const IMG={
 };
 const POS={perros:"25% 25%",gatos:"45% 50%",conejos:"45% 40%",hamsters:"50% 45%",cobayas:"55% 50%",aves:"30% 30%",peces:"45% 50%",tortugas:"25% 45%"};
 
+
+const VAR={
+perros:[['Chihuahua','Muy pequeño (1,5 a 3 kg). Se enfría con facilidad y es propenso a problemas dentales: cuida su higiene bucal.'],['Poodle (caniche)','Desde 3 hasta 32 kg según el tamaño. Pierde poco pelo, pero necesita cepillado y corte frecuentes.'],['Beagle','Mediano (9 a 11 kg). Tiene mucho apetito y engorda fácil: mide bien su porción.'],['Bulldog','Mediano (18 a 25 kg). Respira con dificultad con calor o ejercicio fuerte; limpia los pliegues de su piel.'],['Labrador','Grande (25 a 36 kg). Come con ganas y engorda fácil; vigila caderas y codos.'],['Golden retriever','Grande (25 a 34 kg). Sociable y muy activo: necesita ejercicio diario y control de peso.'],['Pastor alemán','Grande (22 a 40 kg). Muy inteligente y activo; puede tener problemas de cadera y digestión sensible.'],['Criollo o mestizo','Tamaño y carácter variables. Suele ser resistente; ajusta la porción a su peso real con la calculadora.']],
+gatos:[['Común o criollo','El más frecuente y de los más resistentes. Controla su peso ajustando la porción.'],['Siamés','Delgado, muy vocal y sociable. Necesita atención y juego a diario.'],['Persa','Pelo largo y cara plana: cepillado diario y limpieza de ojos; puede respirar con dificultad.'],['Maine coon','Muy grande (4 a 8 kg) y de crecimiento lento. Come más y conviene revisar su corazón con el veterinario.'],['Bengalí','Muy activo y juguetón: necesita espacio para trepar y muchos estímulos.'],['Británico de pelo corto','Robusto y tranquilo. Tiende a engordar: cuida su porción y fomenta el juego.'],['Sphynx','Sin pelo: se enfría y se quema con el sol. Necesita baños periódicos y abrigo.']],
+conejos:[['Cabeza de león','Pequeño (1,2 a 1,7 kg) con melena. Cepíllalo con frecuencia para evitar bolas de pelo.'],['Mini lop','De 1,5 a 2,7 kg, con orejas caídas. Revisa sus oídos y dientes con regularidad.'],['Enano holandés','Muy pequeño (alrededor de 1 kg) y nervioso. Necesita espacio y heno siempre disponible.'],['Rex','Pelo corto y aterciopelado. Sus patas son sensibles: ofrécele un suelo blando.'],['Angora','Pelaje muy largo: cepillado casi diario y control de bolas de pelo.'],['Gigante de Flandes','Muy grande (5 a 10 kg). Necesita mucho espacio y más alimento; puede vivir menos años.']],
+hamsters:[['Sirio','El más grande (120 a 200 g). Vive solo y necesita una rueda de al menos 20 cm.'],['Ruso (Campbell y blanco)','Pequeño (30 a 50 g). Propenso a la diabetes: evita frutas dulces y semillas azucaradas.'],['Roborovski','El más pequeño (20 a 30 g) y muy veloz. Es difícil de manipular: mejor observarlo que tocarlo.'],['Chino','Alargado (30 a 45 g) y buen trepador. También cuida los azúcares; mejor vive solo.']],
+cobayas:[['Americano','Pelo corto y liso. El más común y fácil de cuidar.'],['Abisinio','Pelo en remolinos; curioso y activo. Cepillado ligero.'],['Peruano','Pelo largo y sedoso: cepillado diario y recortes; se ensucia con facilidad.'],['Teddy','Pelo corto y rizado. Cuidados parecidos al americano.'],['Skinny','Casi sin pelo: se enfría y se quema con el sol. Necesita abrigo y piel hidratada.']],
+jerbos:[['Jerbo de Mongolia','El más común (50 a 100 g). Cava mucho: dale sustrato profundo y baño de arena.'],['Jerbo de cola gorda','Pequeño y tranquilo (30 a 50 g). Prefiere ambiente seco y tiende a engordar con semillas grasosas.']],
+ratas:[['Rata común (fancy)','Muy sociable e inteligente; vive 2 a 3 años y necesita compañía de otras ratas.'],['Rata dumbo','Orejas bajas y redondas, carácter dulce. Mismos cuidados que la común.'],['Rata rex','Pelo rizado y bigotes ondulados. Su piel es más sensible: evita camas polvorientas.'],['Rata sin pelo','Se enfría con facilidad y su piel necesita cuidado. Mantén una temperatura estable.'],['Ratón doméstico','Pequeño (20 a 40 g) y de vida corta (1 a 2 años). Vive mejor en grupos del mismo sexo.']],
+chinchillas:[['Gris estándar','El color natural (400 a 600 g). Necesita baño de arena, heno y un lugar fresco.'],['Beige y blanca','Variedades de color. El cuidado es igual al de la gris.'],['Negra y violeta','Variedades de color con los mismos cuidados: lo importante es evitar el calor y la humedad.']],
+hurones:[['Macho','Pesa entre 1 y 2 kg. Suele ser más grande y con más olor si no está esterilizado.'],['Hembra','Pesa entre 0,6 y 1 kg. Si no se esteriliza, el celo prolongado puede enfermarla gravemente.'],['Colores (sable, albino, canela)','El color no cambia el cuidado. En los albinos, protege los ojos del sol intenso.']],
+erizos:[['Erizo pigmeo africano','El que se cría como mascota (300 a 600 g). Es nocturno y necesita calor estable.'],['Colores (sal y pimienta, canela, albino)','El color no cambia el cuidado. Los albinos son más sensibles a la luz.'],['Erizo europeo (silvestre)','Es fauna silvestre y está protegido en muchos lugares: no se debe tener como mascota.']],
+aves:[['Periquito australiano','Pequeño (30 a 40 g), sociable y capaz de imitar palabras. Mejor con compañía.'],['Canario','Cantor (15 a 25 g). Los machos cantores suelen vivir solos; necesita jaula amplia para volar.'],['Diamante mandarín','Muy pequeño (12 a 15 g) y social: vive en pareja o en grupo.']],
+ninfas:[['Ninfa (cacatúa ninfa)','De 80 a 100 g. Silba, se encresta y puede vivir 15 a 20 años: es un compromiso largo.'],['Ninfa lutina o perlada','Variedades de color con los mismos cuidados que la ninfa gris.'],['Agapornis (inseparable)','Pequeño y brioso (40 a 55 g). Necesita compañía y puede ser territorial.']],
+gallinas:[['Ponedora (Leghorn, Isa Brown)','Muy buenas ponedoras, con unos 250 a 300 huevos al año. Necesitan calcio.'],['Rhode Island y Plymouth Rock','Robustas, tranquilas y de doble propósito. Resisten bien el clima.'],['Silkie (sedosa)','Plumaje esponjoso, pequeña y dócil; no tolera bien la lluvia y necesita resguardo.'],['Gallina enana (bantam)','Pequeña y de huevos pequeños: ideal para espacios reducidos.'],['Pato Pekín','Blanco y grande (3 a 4 kg). Necesita agua para bañarse y buen refugio.'],['Pato corredor indio','Delgado, erguido y ágil. Muy buen ponedor y fácil de mantener.']],
+peces:[['Betta','Solitario, de agua tibia (24 a 28 °C). Los machos pelean entre sí: uno por acuario.'],['Pez dorado','Crece mucho y ensucia el agua. Necesita un acuario grande y buen filtro.'],['Guppy','Pequeño, colorido y fácil. Se reproduce rápido: vive en grupo.'],['Tetra neón','Pacífico; vive en cardumen de 6 o más y prefiere agua suave.'],['Pez ángel','Elegante y alto; necesita un acuario con altura y puede comerse a peces muy pequeños.']],
+tortugas:[['Orejas rojas','Acuática que llega a 25 o 30 cm. Está restringida en varios países por ser invasora: verifica la ley antes de tenerla.'],['Tortuga rusa','Terrestre pequeña (15 a 20 cm). Come hojas y flores y necesita calor y luz UVB.'],['Griega o de Hermann','Terrestre mediterránea. En algunos países requiere documentos para tenerla.'],['Nativas (morrocoy, hicotea)','Si son nativas de tu país, suelen ser fauna silvestre protegida: no se toman de la naturaleza ni se compran sin permisos.']],
+reptiles:[['Gecko leopardo','Terrestre y nocturno (18 a 25 cm). Come insectos y puede vivir 15 a 20 años; temperatura de 26 a 32 °C.'],['Dragón barbudo','Diurno (40 a 55 cm). Omnívoro: necesita zona caliente de unos 38 a 42 °C y lámpara UVB.'],['Gecko crestado','Trepador (20 a 25 cm). Come papilla de frutas para geckos e insectos; no tolera el calor excesivo.'],['Iguana','En muchos países requiere permisos o está prohibida. Verifica la ley antes de considerar una.']],
+cerdos:[['Cerdo vietnamita','El más común como mascota: 30 a 70 kg adulto. Tiende a engordar fácilmente.'],['Mini pig','Se anuncia como miniatura, pero puede superar los 30 a 50 kg si se sobrealimenta.'],['Kunekune','Pequeño de pastoreo (60 a 100 kg). Dócil y come mucho pasto.']],
+cabras:[['Cabra enana nigeriana','Pequeña (25 a 35 kg), lechera y muy sociable.'],['Cabra pigmea','Pequeña y robusta (25 a 40 kg). Muy ágil: necesita un cercado alto.'],['Cabra Saanen','Grande (60 a 80 kg) y buena lechera. Necesita más forraje y espacio.'],['Oveja de pelo','No necesita esquila y aguanta bien el calor.'],['Oveja de lana (merina)','Mucha lana: requiere esquila anual y cuidar la humedad.']],
+caballos:[['Caballo criollo','Resistente y de tamaño medio (350 a 450 kg). Se adapta bien a distintos climas.'],['Pony','Pequeño. Tiende a engordar y a sufrir laminitis: controla el pasto rico y el azúcar.'],['Árabe o pura sangre','Energéticos y de alimentación más exigente; necesitan ejercicio diario.'],['Burro','Más rústico: necesita menos alimento y menos pasto rico que un caballo.']]
+};
+const varsHTML=id=>{const v=VAR[id];return v?`<div class="vars"><h3>🧬 Variantes y razas</h3><div class="vchips">${v.map((x,i)=>`<button class="vchip${i?'':' on'}" data-i="${i}">${x[0]}</button>`).join('')}</div><div class="vinfo"><b>${v[0][0]}</b><p>${v[0][1]}</p></div></div>`:''};
 /* ===== PESTAÑAS Y LISTAS DESPLEGABLES ===== */
 $('#tabs').innerHTML=A.map((a,i)=>`<button class="tab${i?'':' on'}" data-p="${a.id}">${a.e} ${a.n}</button>`).join('');
-$('#paneles').innerHTML=A.map((a,i)=>`<div class="panel${i?'':' on'}" id="${a.id}"><figure class="ph"><img src="${IMG[a.id]}" alt="${a.n}" style="object-position:${POS[a.id]}"><figcaption>${a.e} ${a.n}</figcaption></figure><div class="lista">`+a.s.map((s,k)=>
- `<div class="acc-item${k?'':' open'}${s[0]==='Qué evitar'?' bad':''}"><button class="acc">${s[0]}<span class="arr">▼</span></button><div class="body"><div><ul>${s[1].split('|').map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`).join('')+'</div></div>').join('');
+$('#paneles').innerHTML=A.map((a,i)=>`<div class="panel${i?'':' on'}" id="${a.id}"><figure class="ph${IMG[a.id]?'':' emo'}">${IMG[a.id]?`<img src="${IMG[a.id]}" alt="${a.n}" style="object-position:${POS[a.id]}">`:`<span class="big-e">${a.e}</span>`}<figcaption>${a.e} ${a.n}</figcaption></figure><div class="lista">`+a.s.map((s,k)=>
+ `<div class="acc-item${k?'':' open'}${s[0]==='Qué evitar'?' bad':''}"><button class="acc">${s[0]}<span class="arr">▼</span></button><div class="body"><div><ul>${s[1].split('|').map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`).join('')+varsHTML(a.id)+'</div></div>').join('');
 document.addEventListener('click',e=>{
+ const vc=e.target.closest('.vchip');
+ if(vc){const pan=vc.closest('.panel'),v=VAR[pan.id][+vc.dataset.i],box=pan.querySelector('.vinfo');
+  pan.querySelectorAll('.vchip').forEach(x=>x.classList.toggle('on',x===vc));
+  box.classList.remove('anim');void box.offsetWidth;box.innerHTML='<b>'+v[0]+'</b><p>'+v[1]+'</p>';box.classList.add('anim')}
  const acc=e.target.closest('.acc'); if(acc) acc.parentElement.classList.toggle('open');
  const t=e.target.closest('.tab');
  if(t){$$('.tab').forEach(x=>x.classList.remove('on'));$$('.panel').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('#'+t.dataset.p).classList.add('on')}
@@ -497,6 +608,19 @@ const ESP={
  hamster:{e:'🐹',u:'g',min:20,max:250,step:1,ph:'Ej: 120',alim:'de mezcla de semillas',g:v=>v*.10,com:1,extra:'Dáselo al atardecer, cuando se activa. Verdura fresca 1 o 2 veces por semana.'},
  cobaya:{e:'🐭',u:'kg',min:.3,max:2.5,step:.1,ph:'Ej: 1',alim:'de pellets',g:v=>v*20,com:2,extra:'Además: heno ilimitado y verduras con vitamina C a diario.'},
  ave:{e:'🦜',u:'g',min:10,max:1500,step:1,ph:'Ej: 35',alim:'de semillas o pellets',g:v=>v*(v<150?.18:.10),com:2,extra:'Completa con verdura fresca y retira lo que sobre antes de la siguiente comida.'},
+ jerbo:{e:'🐁',u:'g',min:20,max:150,step:1,ph:'Ej: 80',alim:'de mezcla de semillas y pellets',g:v=>v*.08,com:1,extra:'Dásela al atardecer, con un poco de verdura fresca.'},
+ rata:{e:'🐀',u:'g',min:100,max:1000,step:1,ph:'Ej: 400',alim:'de pellets para roedor',g:v=>v*.05,com:2,extra:'Además: verduras y frutas en trozos pequeños. Viven mejor en grupo.'},
+ raton:{e:'🐁',u:'g',min:10,max:60,step:1,ph:'Ej: 25',alim:'de pellets para roedor',g:v=>v*.15,com:1,extra:'Además: un poco de verdura fresca y agua limpia.'},
+ chinchilla:{e:'🐿️',u:'g',min:300,max:900,step:1,ph:'Ej: 550',alim:'de pellets',g:v=>v*.05,com:1,extra:'Además: heno ilimitado, que es la base de su dieta.'},
+ huron:{e:'🐾',regla:'Ofrece alimento de calidad para hurones en tomas pequeñas durante el día: digieren muy rápido y no deben pasar muchas horas sin comer.'},
+ erizo:{e:'🦔',regla:'Ofrece 1 a 2 cucharadas de croquetas para erizo por la noche, más unos pocos insectos (gusanos de harina o grillos) 2 o 3 veces por semana.'},
+ ninfa:{e:'🪶',u:'g',min:20,max:150,step:1,ph:'Ej: 90',alim:'de semillas o pellets',g:v=>v*.12,com:2,extra:'Completa con verdura y fruta fresca, y retira lo que sobre.'},
+ gallina:{e:'🐔',lbl:'Cantidad de gallinas',u:'gallinas',min:1,max:200,step:1,ph:'Ej: 6',alim:'de alimento balanceado en total',g:v=>v*110,com:2,extra:'Además: verduras, hojas verdes, calcio y agua limpia.'},
+ pato:{e:'🦆',lbl:'Cantidad de patos',u:'patos',min:1,max:200,step:1,ph:'Ej: 4',alim:'de alimento balanceado en total',g:v=>v*175,com:2,extra:'Además: verduras, hojas verdes y agua para bañarse.'},
+ reptil:{e:'🦎',regla:'Gecko leopardo adulto: 5 a 7 insectos cada 2 días. Dragón barbudo adulto: ensalada de hojas verdes a diario e insectos 2 o 3 veces por semana. Siempre con calcio y vitaminas.'},
+ cerdo:{e:'🐷',u:'kg',min:5,max:120,step:.1,ph:'Ej: 30',alim:'de alimento balanceado',g:v=>v*15,com:2,extra:'Complementa con verduras. Tienden a engordar: evita los restos de comida.'},
+ cabra:{e:'🐐',u:'kg',min:15,max:120,step:.1,ph:'Ej: 40',alim:'de forraje seco (heno o pasto)',g:v=>v*30,sal:'kg',com:2,extra:'Además: agua limpia, sales minerales y pastoreo.'},
+ caballo:{e:'🐴',u:'kg',min:100,max:900,step:1,ph:'Ej: 450',alim:'de forraje (heno o pasto)',g:v=>v*17.5,sal:'kg',com:3,extra:'Mejor en varias comidas pequeñas, con agua limpia y sal mineral.'},
  pez:{e:'🐠',regla:'Dale solo lo que se coma en 2 minutos, 1 o 2 veces al día. Si sobra comida, retira el exceso y da menos la próxima vez.'},
  tortuga:{e:'🐢',regla:'Ofrece una porción del tamaño de su cabeza, combinando hojas verdes con su alimento específico.'}
 };
@@ -504,9 +628,9 @@ function ajustar(){
  const sp=$('#especie').value,c=ESP[sp],sinPeso=!!c.regla,o=$('#edad').options,p=$('#peso');
  $('#lblPeso').style.display=sinPeso?'none':'';
  $('#lblAct').style.display=sinPeso?'none':'';
- $('#lblEdad').style.display=sp==='pez'?'none':'';
+ $('#lblEdad').style.display=(sp==='pez'||(c.regla&&sp!=='tortuga'))?'none':'';
  p.required=!sinPeso;
- if(!sinPeso){p.min=c.min;p.max=c.max;p.step=c.step;p.placeholder=c.ph;$('#txtPeso').textContent='Peso ('+c.u+')'}
+ if(!sinPeso){p.min=c.min;p.max=c.max;p.step=c.step;p.placeholder=c.ph;$('#txtPeso').textContent=c.lbl||('Peso ('+c.u+')')}
  o[0].text=c.kcal?'Cachorro (menos de 1 año)':'Joven (en crecimiento)';
  o[2].text=c.kcal?'Senior (más de 7 años)':'Adulto mayor';
  p.value='';
@@ -523,19 +647,19 @@ $('#formCalc').addEventListener('submit',e=>{
   box.innerHTML=`<div class="in"><div class="ico">${c.e}</div><p><b>Sin cálculo por peso</b></p><p>${t}</p><small>${aviso}</small></div>`;return;
  }
  const peso=parseFloat($('#peso').value);
- if(!(peso>=c.min&&peso<=c.max)){box.innerHTML=`<div class="in"><div class="ico">⚠️</div><p>El peso debe estar entre ${c.min} y ${c.max} ${c.u}.</p></div>`;return}
+ if(!(peso>=c.min&&peso<=c.max)){box.innerHTML=`<div class="in"><div class="ico">⚠️</div><p>${c.lbl?'El valor':'El peso'} debe estar entre ${c.min} y ${c.max} ${c.u}.</p></div>`;return}
  const act=FA[$('#act').value];let g,n,det;
  if(c.kcal){
   const kcal=70*Math.pow(peso,.75)*FE[sp][ed]*act;
   g=Math.round(kcal/KCAL_G);n=ed==='cachorro'?4:(sp==='gato'?3:2);det='Aprox. '+Math.round(kcal)+' kcal diarias.';
  }else{
-  g=c.g(peso)*FEX[ed]*act;const d=g<10?1:0;g=+g.toFixed(d);n=c.com;
-  det='Rango orientativo: entre '+(g*.8).toFixed(d)+' y '+(g*1.2).toFixed(d)+' g al día. '+c.extra;
+  g=c.g(peso)*FEX[ed]*act;if(c.sal)g/=1000;const d=g<10?1:0;g=+g.toFixed(d);n=c.com;
+  det='Rango orientativo: entre '+(g*.8).toFixed(d)+' y '+(g*1.2).toFixed(d)+' '+(c.sal||'g')+' al día. '+c.extra;
  }
  const dec=g<10&&!c.kcal?1:0,por=(g/n).toFixed(dec);
- box.innerHTML=`<div class="in"><div class="ico">${c.e}</div><div class="big"><span id="cnt">0</span> g</div><p>${c.alim} al día</p>
+ box.innerHTML=`<div class="in"><div class="ico">${c.e}</div><div class="big"><span id="cnt">0</span> ${c.sal||'g'}</div><p>${c.alim} al día</p>
  <div class="dots">${Array.from({length:n},(_,i)=>`<i style="animation-delay:${i*.12}s"></i>`).join('')}</div>
- <p>${n===1?'<b>1 sola comida</b> al día':`<b>${n} comidas</b> de unos <b>${por} g</b> cada una`}</p><small>${det} ${aviso}</small></div>`;
+ <p>${n===1?'<b>1 sola comida</b> al día':`<b>${n} comidas</b> de unos <b>${por} ${c.sal||'g'}</b> cada una`}</p><small>${det} ${aviso}</small></div>`;
  count($('#cnt'),g,dec);
 });
 function count(el,max,d=0){let v=0;const st=d?max/40:Math.max(1,Math.round(max/40));const t=setInterval(()=>{v=Math.min(max,v+st);el.textContent=v.toFixed(d);if(v>=max)clearInterval(t)},25)}
@@ -560,79 +684,79 @@ $$('.care .foto img').forEach((im,i)=>{im.src=CARE[i]});
 /* ===== ¿PUEDE COMER ESTO? ===== */
 // Código por animal, en este orden: perro, gato, conejo, hámster, cobaya, ave, pez, tortuga
 // S = seguro · P = con moderación · N = evitar · - = no aplica
-const ANI=[['Perro','🐶'],['Gato','🐱'],['Conejo','🐰'],['Hámster','🐹'],['Cobaya','🐭'],['Ave','🦜'],['Pez','🐠'],['Tortuga','🐢']];
+const ANI=[['Perro','🐶'],['Gato','🐱'],['Conejo','🐰'],['Hámster','🐹'],['Cobaya','🐭'],['Jerbo','🐁'],['Rata/ratón','🐀'],['Chinchilla','🐿️'],['Hurón','🐾'],['Erizo','🦔'],['Ave','🦜'],['Ninfa/agapornis','🪶'],['Gallina/pato','🐔'],['Pez','🐠'],['Tortuga','🐢'],['Reptil','🦎'],['Cerdo','🐷'],['Cabra/oveja','🐐'],['Caballo/burro','🐴']];
 const F=[
-['Chocolate','🍫','NNNNNN-N','chocolate cacao bombon','Contiene teobromina, tóxica para casi todas las mascotas. Si lo comió, llama a tu veterinario.'],
-['Uvas y pasas','🍇','NNPPPP-P','uva uvas pasa pasas','Las uvas y las pasas pueden dañar los riñones de perros y gatos. En los demás, solo como premio ocasional por su azúcar.'],
-['Cebolla y ajo','🧅','NNNNNN-N','cebolla ajo puerro','Dañan los glóbulos rojos. Evítalos en cualquier forma: crudos, cocidos o en polvo.'],
-['Aguacate','🥑','PPNNNN-N','aguacate palta','Es tóxico para aves, conejos y roedores. En perros y gatos causa malestar digestivo, y la semilla puede atragantarlos.'],
-['Zanahoria','🥕','SPPSSS-P','zanahoria','Rica en fibra, pero con azúcar: en conejos y tortugas, solo como premio. Los gatos no la necesitan.'],
-['Manzana','🍎','SPPPPS-P','manzana','Siempre sin semillas ni corazón, porque las semillas contienen compuestos tóxicos. Pocos trozos por su azúcar.'],
-['Banano','🍌','SPPPPS-P','banano platano banana','No es tóxico, pero tiene mucho azúcar: dale pequeños trozos como premio.'],
-['Pollo cocido','🍗','SSNPNP-N','pollo carne','Cocido, sin piel, huesos ni sal. Para conejos, cobayas y tortugas no es un alimento adecuado.'],
-['Huevo cocido','🥚','SSNSNS-P','huevo','Siempre cocido. Es buena proteína para perros, gatos y aves; los herbívoros no lo necesitan.'],
-['Leche','🥛','PPNNNN-N','leche lacteos','Muchos adultos no digieren la lactosa y les da diarrea. Los herbívoros y las aves no deben tomarla.'],
-['Queso','🧀','PPNPNN-N','queso','Tiene mucha grasa y sal. En perros y gatos, solo trocitos ocasionales; en los demás, mejor evitarlo.'],
-['Pan','🍞','PPNPNPNN','pan galleta','No aporta nutrientes y llena sin alimentar. En conejos, cobayas y peces puede causar problemas.'],
-['Arroz cocido','🍚','SPNPNP-N','arroz','Cocido y sin sal. Ayuda a perros con malestar de estómago; no es adecuado para herbívoros.'],
-['Papa cruda','🥔','PPNNNN-N','papa patata','La papa cruda o con cáscara verde contiene solanina, que es tóxica. Cocida y sin sal, solo poca cantidad en perros y gatos.'],
-['Lechuga','🥬','SPSSSS-S','lechuga romana','La romana y la verde son buena opción para herbívoros. La iceberg casi no tiene nutrientes.'],
-['Brócoli','🥦','SPPSSS-P','brocoli','En pequeñas cantidades es sano, pero en exceso causa gases, sobre todo en conejos.'],
-['Pepino','🥒','SSSSSSPS','pepino','Hidrata y casi no tiene calorías. En peces, solo especies herbívoras y escaldado.'],
-['Fresa','🍓','SPPPPS-P','fresa frutilla','Sin hojas y en trozos pequeños. Tiene vitamina C, pero también azúcar.'],
-['Sandía','🍉','SPPPPS-S','sandia','Sin semillas ni cáscara. Hidrata, pero su azúcar pide pocas cantidades.'],
-['Naranja y limón','🍊','PNPNPP-P','naranja limon mandarina citricos','Son ácidos y pueden irritar el estómago. Las cobayas necesitan vitamina C, pero es mejor dársela con pimentón o perejil.'],
-['Maní','🥜','PPNPNP-N','mani cacahuate cacahuete nueces frutos secos','Siempre sin sal ni cáscara y en muy poca cantidad, porque tiene mucha grasa.'],
-['Perejil y cilantro','🌿','PPSSSS-S','perejil cilantro hierbas','Buenas hierbas frescas para herbívoros y aves. En perros y gatos, solo pequeñas cantidades.'],
-['Calabaza','🎃','SSPSSS-S','calabaza ahuyama zapallo','Buena fuente de fibra. En perros y gatos ayuda a la digestión; sin sal ni azúcar.'],
-['Heno','🌾','--SSS--S','heno pasto','Es la base de la dieta de conejos y cobayas, y sirve también a las tortugas terrestres.'],
-['Atún en lata','🐟','PPNNNN-N','atun pescado','Tiene mucha sal y mercurio. Solo ocasional, en agua y nunca como comida principal.'],
-['Dulces y galletas','🍬','PPNNNNNN','dulce dulces azucar galleta helado caramelo golosina','El azúcar no les aporta nada y daña los dientes y el peso. Revisa que no tengan chocolate ni xilitol.'],
-['Café y alcohol','☕','NNNNNN-N','cafe cafeina alcohol cerveza te refresco','Son tóxicos, incluso en cantidades pequeñas. Llama al veterinario si los ingirió.'],
-['Xilitol (chicles)','🚫','NNNNNN-N','xilitol chicle goma de mascar edulcorante light','Edulcorante muy tóxico para perros: baja el azúcar en sangre y daña el hígado. Está en chicles y productos light.'],
-['Huesos cocidos','🦴','NN------','hueso huesos','Se astillan y pueden perforar el estómago o el intestino.'],
-['Pera','🍐','SPPPPS-P','pera','Sin semillas ni corazón y en trozos pequeños. Tiene fibra, pero también azúcar.'],
-['Mango','🥭','SPPPPS-P','mango','Sin hueso ni cáscara. Es muy dulce: dalo en pocos trozos.'],
-['Piña','🍍','SPPPPS-P','pina anana','Sin cáscara ni centro duro. Es ácida y dulce, así que solo en pequeños trozos.'],
-['Arándanos','🫐','SSPSPS-P','arandano arandanos blueberry','Son ricos en antioxidantes. Dalos frescos y en poca cantidad.'],
-['Cereza','🍒','PPPPPP-P','cereza cerezas guinda','El hueso, el tallo y las hojas contienen cianuro. Solo la pulpa sin hueso y en poca cantidad.'],
-['Melón','🍈','SPPPPS-S','melon cantalupo','Sin semillas ni cáscara. Hidrata, pero tiene azúcar: pocas cantidades.'],
-['Kiwi','🥝','SPPPPS-P','kiwi','Sin cáscara y en trozos pequeños. Tiene vitamina C, pero es ácido.'],
-['Tomate','🍅','PPPPPP-P','tomate jitomate','Solo el fruto maduro. Las hojas, los tallos y el tomate verde son tóxicos.'],
-['Espinaca','🥬','PPPPPP-P','espinaca espinacas','Tiene oxalatos que, en exceso, afectan los riñones y el calcio. Dala solo de vez en cuando.'],
-['Apio','🥬','SPSSSS-S','apio celery','Córtalo en trocitos: sus hebras largas pueden atragantar.'],
-['Pimentón','🫑','SPSSSS-S','pimenton pimiento morron','Sin semillas ni tallo. Es rico en vitamina C, ideal para cobayas.'],
-['Ají picante','🌶️','NNNNNP-N','aji picante chile guindilla','La capsaicina irrita el estómago de los mamíferos. Las aves no la sienten, pero no la necesitan.'],
-['Maíz','🌽','SPPPPS-P','maiz choclo elote','Desgranado y sin la mazorca, que puede bloquear el intestino. Tiene almidón: poca cantidad.'],
-['Arvejas','🫛','SPPSPS-P','arveja arvejas guisante guisantes chicharos','Frescas o cocidas y sin sal. Tienen almidón, así que en pocas cantidades.'],
-['Hongos (setas)','🍄','NNNNNN-N','hongo hongos seta setas champinon','Los hongos silvestres pueden ser mortales. Mejor no dárselos a ninguna mascota.'],
-['Camote','🍠','SPPPPS-P','camote batata boniato','Cocido y sin sal ni azúcar. Rico en fibra, pero con almidón.'],
-['Hierba gatera','🪴','PSPPPP-P','hierba gatera catnip nepeta','A muchos gatos los emociona y relaja. Es segura, pero en pocas cantidades.'],
-['Pasto limpio','🌱','PPSPSP-S','pasto cesped grama hierba','Solo si está limpio y sin pesticidas. Es buena fibra para conejos y cobayas.'],
-['Carne de res','🥩','SSNPNN-N','res vaca carne bistec ternera','Cocida, sin sal, condimentos ni grasa visible. Los herbívoros no deben comerla.'],
-['Carne de cerdo','🐖','PPNNNN-N','cerdo puerco chancho','Solo cocida y magra, sin sal ni condimentos. Cruda puede tener parásitos.'],
-['Salchichas y embutidos','🌭','NNNNNN-N','salchicha embutido jamon tocino chorizo mortadela','Tienen demasiada sal, grasa y conservantes. Mejor no dárselos.'],
-['Camarones','🦐','PPNNNN-P','camaron camarones mariscos langostino','Cocidos, sin cáscara ni condimentos y en poca cantidad. Las alergias son frecuentes.'],
-['Salmón','🍣','PPNNNN-N','salmon pescado','Solo cocido y sin espinas. El salmón crudo puede causar una enfermedad grave en perros.'],
-['Hígado','🍖','PPNNNN-N','higado visceras','En pequeñas cantidades y cocido. En exceso aporta demasiada vitamina A.'],
-['Yogur natural','🥄','PPNNNN-N','yogur yogurt','Natural, sin azúcar ni xilitol y en poca cantidad. No es necesario para ninguna mascota.'],
-['Huevo crudo','🍳','PPNNNN-N','huevo crudo clara','Riesgo de salmonela y puede quitar la biotina. Es mejor dárselo cocido.'],
-['Avena','🌾','SPPSPS-N','avena','Cocida en agua y sin azúcar. En conejos y cobayas, solo como premio ocasional.'],
-['Pasta cocida','🍝','PPNPNP-N','pasta espagueti fideos macarron','Cocida y sin salsa, sal ni queso. Aporta solo almidón.'],
-['Palomitas','🍿','PPNNNP-N','palomitas pop corn crispetas','Solo naturales, sin sal, mantequilla ni azúcar. Los granos sin reventar pueden atorarse.'],
-['Semillas de girasol','🌻','PPNSNS-N','girasol pipas semillas','Sin sal ni cáscara. Tienen mucha grasa: solo como premio.'],
-['Almendras y nueces','🌰','PPNPNP-N','almendra almendras nuez nueces pistacho castana frutos secos','Sin sal y en muy poca cantidad. Las almendras amargas y las nueces con moho son peligrosas.'],
-['Macadamia','🥜','NNNNNN-N','macadamia','Es muy tóxica para los perros: causa debilidad y temblores. En los demás tampoco es adecuada.'],
-['Masa cruda','🍞','NNNNNN-N','masa levadura pan crudo','Se infla en el estómago y produce alcohol. Es una emergencia: llama al veterinario.'],
-['Miel','🍯','PPNNNN-N','miel','Es puro azúcar. A perros y gatos, solo una pizca ocasional; a los demás, mejor no dársela.'],
-['Jugo de fruta','🧃','PPNNNN-N','jugo zumo','Tiene mucho azúcar y nada de fibra. Es mejor la fruta entera y agua fresca.'],
-['Agua','💧','SSSSSSSS','agua','Debe ser limpia y fresca todos los días. Para peces y tortugas acuáticas, usa agua acondicionada.'],
-['Frituras y comida grasosa','🍟','NNNNNN-N','fritura frituras papas fritas snack chips grasa','La grasa y la sal pueden causar pancreatitis y problemas digestivos graves.'],
-['Sal y condimentos','🧂','NNNNNN-N','sal condimento condimentos especias salsa','El exceso de sal intoxica a las mascotas. Evita darles comida sazonada de la mesa.'],
-['Lirios','🌸','PN------','lirio lirios azucena flores plantas','Son extremadamente tóxicos para los gatos: hasta el polen o el agua del florero dañan los riñones. Llama de inmediato al veterinario.'],
-['Medicamentos humanos','💊','NNNNNN-N','medicamento medicamentos medicina pastilla paracetamol ibuprofeno','El paracetamol, el ibuprofeno y otros fármacos pueden ser mortales. Nunca los des sin indicación del veterinario.'],
-['Comida para perro','🥫','SPNNNN-N','croqueta croquetas alimento perro concentrado','Los gatos necesitan más proteína y taurina, así que no sirve como dieta fija para ellos.'],
-['Comida para gato','🐈','PSNNNN-N','alimento gato gatarina','Tiene más grasa y proteína que la de perro: a los perros solo de forma ocasional.']
+['Chocolate','🍫','NNNNNNNNNNNNN-NNNNN','chocolate cacao bombon','Contiene teobromina, tóxica para casi todas las mascotas. Si lo comió, llama a tu veterinario.'],
+['Uvas y pasas','🍇','NNPPPPPPNPPPP-PPPPP','uva uvas pasa pasas','Las uvas y las pasas pueden dañar los riñones de perros y gatos. En los demás, solo como premio ocasional por su azúcar.'],
+['Cebolla y ajo','🧅','NNNNNNNNNNNNN-NNNNN','cebolla ajo puerro','Dañan los glóbulos rojos. Evítalos en cualquier forma: crudos, cocidos o en polvo.'],
+['Aguacate','🥑','PPNNNNNNNNNNN-NNNNN','aguacate palta','Es tóxico para aves, conejos y roedores. En perros y gatos causa malestar digestivo, y la semilla puede atragantarlos.'],
+['Zanahoria','🥕','SPPSSSSPNPSSS-PPSSS','zanahoria','Rica en fibra, pero con azúcar: en conejos y tortugas, solo como premio. Los gatos no la necesitan.'],
+['Manzana','🍎','SPPPPPPPNPSSS-PPSSS','manzana','Siempre sin semillas ni corazón, porque las semillas contienen compuestos tóxicos. Pocos trozos por su azúcar.'],
+['Banano','🍌','SPPPPPPPNPSSS-PPSPP','banano platano banana','No es tóxico, pero tiene mucho azúcar: dale pequeños trozos como premio.'],
+['Pollo cocido','🍗','SSNPNPSNSSPPP-NNPNN','pollo carne','Cocido, sin piel, huesos ni sal. Para conejos, cobayas y tortugas no es un alimento adecuado.'],
+['Huevo cocido','🥚','SSNSNSSNSSSSP-PNSNN','huevo','Siempre cocido. Es buena proteína para perros, gatos y aves; los herbívoros no lo necesitan.'],
+['Leche','🥛','PPNNNNNNNNNNN-NNPPN','leche lacteos','Muchos adultos no digieren la lactosa y les da diarrea. Los herbívoros y las aves no deben tomarla.'],
+['Queso','🧀','PPNPNPPNNNNNN-NNPNN','queso','Tiene mucha grasa y sal. En perros y gatos, solo trocitos ocasionales; en los demás, mejor evitarlo.'],
+['Pan','🍞','PPNPNPPNNNPPPNNNPNN','pan galleta','No aporta nutrientes y llena sin alimentar. En conejos, cobayas y peces puede causar problemas.'],
+['Arroz cocido','🍚','SPNPNPPNNPPPP-NNPNN','arroz','Cocido y sin sal. Ayuda a perros con malestar de estómago; no es adecuado para herbívoros.'],
+['Papa cruda','🥔','PPNNNNNNNNNNN-NNNNN','papa patata','La papa cruda o con cáscara verde contiene solanina, que es tóxica. Cocida y sin sal, solo poca cantidad en perros y gatos.'],
+['Lechuga','🥬','SPSSSSSPNPSSS-SPSSS','lechuga romana','La romana y la verde son buena opción para herbívoros. La iceberg casi no tiene nutrientes.'],
+['Brócoli','🥦','SPPSSSSPNPSSS-PPSPP','brocoli','En pequeñas cantidades es sano, pero en exceso causa gases, sobre todo en conejos.'],
+['Pepino','🥒','SSSSSSSPNSSSSPSPSSS','pepino','Hidrata y casi no tiene calorías. En peces, solo especies herbívoras y escaldado.'],
+['Fresa','🍓','SPPPPPSPNPSSS-PPSPP','fresa frutilla','Sin hojas y en trozos pequeños. Tiene vitamina C, pero también azúcar.'],
+['Sandía','🍉','SPPPPPPPNPSSS-SPSPP','sandia','Sin semillas ni cáscara. Hidrata, pero su azúcar pide pocas cantidades.'],
+['Naranja y limón','🍊','PNPNPNPNNNPPP-PNPPP','naranja limon mandarina citricos','Son ácidos y pueden irritar el estómago. Las cobayas necesitan vitamina C, pero es mejor dársela con pimentón o perejil.'],
+['Maní','🥜','PPNPNPPNNNPPP-NNPNN','mani cacahuate cacahuete nueces frutos secos','Siempre sin sal ni cáscara y en muy poca cantidad, porque tiene mucha grasa.'],
+['Perejil y cilantro','🌿','PPSSSSSPNPSSS-SPSSS','perejil cilantro hierbas','Buenas hierbas frescas para herbívoros y aves. En perros y gatos, solo pequeñas cantidades.'],
+['Calabaza','🎃','SSPSSSSPNSSSS-SPSSS','calabaza ahuyama zapallo','Buena fuente de fibra. En perros y gatos ayuda a la digestión; sin sal ni azúcar.'],
+['Heno','🌾','--SSSSPS------S-PSS','heno pasto','Es la base de la dieta de conejos y cobayas, y sirve también a las tortugas terrestres.'],
+['Atún en lata','🐟','PPNNNNPNPPNNN-NNNNN','atun pescado','Tiene mucha sal y mercurio. Solo ocasional, en agua y nunca como comida principal.'],
+['Dulces y galletas','🍬','PPNNNNNNNNNNNNNNNNN','dulce dulces azucar galleta helado caramelo golosina','El azúcar no les aporta nada y daña los dientes y el peso. Revisa que no tengan chocolate ni xilitol.'],
+['Café y alcohol','☕','NNNNNNNNNNNNN-NNNNN','cafe cafeina alcohol cerveza te refresco','Son tóxicos, incluso en cantidades pequeñas. Llama al veterinario si los ingirió.'],
+['Xilitol (chicles)','🚫','NNNNNNNNNNNNN-NNNNN','xilitol chicle goma de mascar edulcorante light','Edulcorante muy tóxico para perros: baja el azúcar en sangre y daña el hígado. Está en chicles y productos light.'],
+['Huesos cocidos','🦴','NN------N-------N--','hueso huesos','Se astillan y pueden perforar el estómago o el intestino.'],
+['Pera','🍐','SPPPPPPPNPSSS-PPSSS','pera','Sin semillas ni corazón y en trozos pequeños. Tiene fibra, pero también azúcar.'],
+['Mango','🥭','SPPPPPPPNPSSS-PPSPP','mango','Sin hueso ni cáscara. Es muy dulce: dalo en pocos trozos.'],
+['Piña','🍍','SPPPPPPPNPSSS-PPSPP','pina anana','Sin cáscara ni centro duro. Es ácida y dulce, así que solo en pequeños trozos.'],
+['Arándanos','🫐','SSPSPSSPNSSSS-PPSPP','arandano arandanos blueberry','Son ricos en antioxidantes. Dalos frescos y en poca cantidad.'],
+['Cereza','🍒','PPPPPPPPNPPPP-PPPPP','cereza cerezas guinda','El hueso, el tallo y las hojas contienen cianuro. Solo la pulpa sin hueso y en poca cantidad.'],
+['Melón','🍈','SPPPPPPPNPSSS-SPSPP','melon cantalupo','Sin semillas ni cáscara. Hidrata, pero tiene azúcar: pocas cantidades.'],
+['Kiwi','🥝','SPPPPPPNNPSSS-PPSPP','kiwi','Sin cáscara y en trozos pequeños. Tiene vitamina C, pero es ácido.'],
+['Tomate','🍅','PPPPPPPNNPPPP-PPPPP','tomate jitomate','Solo el fruto maduro. Las hojas, los tallos y el tomate verde son tóxicos.'],
+['Espinaca','🥬','PPPPPPPPNPPPS-PPSPP','espinaca espinacas','Tiene oxalatos que, en exceso, afectan los riñones y el calcio. Dala solo de vez en cuando.'],
+['Apio','🥬','SPSSSSSPNSSSS-SPSSS','apio celery','Córtalo en trocitos: sus hebras largas pueden atragantar.'],
+['Pimentón','🫑','SPSSSSSPNSSSS-SPSSS','pimenton pimiento morron','Sin semillas ni tallo. Es rico en vitamina C, ideal para cobayas.'],
+['Ají picante','🌶️','NNNNNNNNNNPPP-NNNNN','aji picante chile guindilla','La capsaicina irrita el estómago de los mamíferos. Las aves no la sienten, pero no la necesitan.'],
+['Maíz','🌽','SPPPPPPNNPSSS-PNSPP','maiz choclo elote','Desgranado y sin la mazorca, que puede bloquear el intestino. Tiene almidón: poca cantidad.'],
+['Arvejas','🫛','SPPSPPPNNPSSS-PPSPP','arveja arvejas guisante guisantes chicharos','Frescas o cocidas y sin sal. Tienen almidón, así que en pocas cantidades.'],
+['Hongos (setas)','🍄','NNNNNNNNNNNNN-NNNNN','hongo hongos seta setas champinon','Los hongos silvestres pueden ser mortales. Mejor no dárselos a ninguna mascota.'],
+['Camote','🍠','SPPPPPPNNPSSS-PPSPP','camote batata boniato','Cocido y sin sal ni azúcar. Rico en fibra, pero con almidón.'],
+['Hierba gatera','🪴','PSPPPPPPPPPPP-P-PPP','hierba gatera catnip nepeta','A muchos gatos los emociona y relaja. Es segura, pero en pocas cantidades.'],
+['Pasto limpio','🌱','PPSPSPPP--PPS-S-SSS','pasto cesped grama hierba','Solo si está limpio y sin pesticidas. Es buena fibra para conejos y cobayas.'],
+['Carne de res','🥩','SSNPNPSNSPNNN-NNPNN','res vaca carne bistec ternera','Cocida, sin sal, condimentos ni grasa visible. Los herbívoros no deben comerla.'],
+['Carne de cerdo','🐖','PPNNNNPNPPNNN-NNNNN','cerdo puerco chancho','Solo cocida y magra, sin sal ni condimentos. Cruda puede tener parásitos.'],
+['Salchichas y embutidos','🌭','NNNNNNNNNNNNN-NNNNN','salchicha embutido jamon tocino chorizo mortadela','Tienen demasiada sal, grasa y conservantes. Mejor no dárselos.'],
+['Camarones','🦐','PPNNNNPNPPNNN-PNPNN','camaron camarones mariscos langostino','Cocidos, sin cáscara ni condimentos y en poca cantidad. Las alergias son frecuentes.'],
+['Salmón','🍣','PPNNNNPNPPNNN-NNNNN','salmon pescado','Solo cocido y sin espinas. El salmón crudo puede causar una enfermedad grave en perros.'],
+['Hígado','🍖','PPNNNNPNPPNNN-NNNNN','higado visceras','En pequeñas cantidades y cocido. En exceso aporta demasiada vitamina A.'],
+['Yogur natural','🥄','PPNNNNPNNNNNN-NNPNN','yogur yogurt','Natural, sin azúcar ni xilitol y en poca cantidad. No es necesario para ninguna mascota.'],
+['Huevo crudo','🍳','PPNNNNNNNNNNN-NNNNN','huevo crudo clara','Riesgo de salmonela y puede quitar la biotina. Es mejor dárselo cocido.'],
+['Avena','🌾','SPPSPSSPNPSSS-NNSSS','avena','Cocida en agua y sin azúcar. En conejos y cobayas, solo como premio ocasional.'],
+['Pasta cocida','🍝','PPNPNPPNNPPPP-NNPNN','pasta espagueti fideos macarron','Cocida y sin salsa, sal ni queso. Aporta solo almidón.'],
+['Palomitas','🍿','PPNNNNPNNNPPP-NNPNN','palomitas pop corn crispetas','Solo naturales, sin sal, mantequilla ni azúcar. Los granos sin reventar pueden atorarse.'],
+['Semillas de girasol','🌻','PPNSNSSNNNSSS-NNPPP','girasol pipas semillas','Sin sal ni cáscara. Tienen mucha grasa: solo como premio.'],
+['Almendras y nueces','🌰','PPNPNPPNNNPPP-NNPNN','almendra almendras nuez nueces pistacho castana frutos secos','Sin sal y en muy poca cantidad. Las almendras amargas y las nueces con moho son peligrosas.'],
+['Macadamia','🥜','NNNNNNNNNNNNN-NNNNN','macadamia','Es muy tóxica para los perros: causa debilidad y temblores. En los demás tampoco es adecuada.'],
+['Masa cruda','🍞','NNNNNNNNNNNNN-NNNNN','masa levadura pan crudo','Se infla en el estómago y produce alcohol. Es una emergencia: llama al veterinario.'],
+['Miel','🍯','PPNNNNPNNNNNP-NNPNN','miel','Es puro azúcar. A perros y gatos, solo una pizca ocasional; a los demás, mejor no dársela.'],
+['Jugo de fruta','🧃','PPNNNNNNNNNNN-NNNNN','jugo zumo','Tiene mucho azúcar y nada de fibra. Es mejor la fruta entera y agua fresca.'],
+['Agua','💧','SSSSSSSSSSSSSSSSSSS','agua','Debe ser limpia y fresca todos los días. Para peces y tortugas acuáticas, usa agua acondicionada.'],
+['Frituras y comida grasosa','🍟','NNNNNNNNNNNNN-NNNNN','fritura frituras papas fritas snack chips grasa','La grasa y la sal pueden causar pancreatitis y problemas digestivos graves.'],
+['Sal y condimentos','🧂','NNNNNNNNNNNNN-NNNNN','sal condimento condimentos especias salsa','El exceso de sal intoxica a las mascotas. Evita darles comida sazonada de la mesa.'],
+['Lirios','🌸','PN-----------------','lirio lirios azucena flores plantas','Son extremadamente tóxicos para los gatos: hasta el polen o el agua del florero dañan los riñones. Llama de inmediato al veterinario.'],
+['Medicamentos humanos','💊','NNNNNNNNNNNNN-NNNNN','medicamento medicamentos medicina pastilla paracetamol ibuprofeno','El paracetamol, el ibuprofeno y otros fármacos pueden ser mortales. Nunca los des sin indicación del veterinario.'],
+['Comida para perro','🥫','SPNNNNNNNNNNN-NNNNN','croqueta croquetas alimento perro concentrado','Los gatos necesitan más proteína y taurina, así que no sirve como dieta fija para ellos.'],
+['Comida para gato','🐈','PSNNNNNNPPNNN-NNNNN','alimento gato gatarina','Tiene más grasa y proteína que la de perro: a los perros solo de forma ocasional.']
 ];
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const inp=$('#food'),sug=$('#sug'),out=$('#chkRes');let res=[],hl=-1;
@@ -649,7 +773,7 @@ function mostrar(f){
  const lab={S:'✓ Seguro',P:'⚠ Con moderación',N:'✕ Evitar','-':'No aplica'};
  out.innerHTML=`<div class="vd ${k}"><div class="em">${em}</div><div><h3>${f[1]} ${f[0]}: ${t}</h3><p>${f[4]}</p></div></div>
  <div class="tiles">${ANI.map((a,i)=>{const x=c[i],d=i*.06;return `<div class="tile ${x==='-'?'X':x}" style="animation-delay:${d}s${x==='N'?','+(d+.45)+'s':''}"><div class="a">${a[1]}</div><b>${a[0]}</b><span>${lab[x]}</span></div>`}).join('')}</div>
- <p class="chk-note">Información general y orientativa. Si tu mascota ya comió algo peligroso, llama de inmediato a tu veterinario.</p>`;
+ <p class="chk-note">Información general y orientativa. Los resultados son generales para cada tipo de animal; algunas especies o razas pueden tener necesidades propias. Si tu mascota ya comió algo peligroso, llama de inmediato a tu veterinario.</p>`;
 }
 function elegir(f){inp.value=f[0];sug.classList.remove('on');mostrar(f)}
 function buscar(){
@@ -713,7 +837,7 @@ addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClie
 let ti=0;const tt=$('#tipText');tt.textContent=TIPS[0];
 $('#tipBtn').addEventListener('click',()=>{tt.classList.add('out');setTimeout(()=>{ti=(ti+1)%TIPS.length;tt.textContent=TIPS[ti];tt.classList.remove('out')},300)});
 const core=$('#core');
-core.innerHTML=A.map((a,i)=>`<img class="hs${i?'':' on'}" src="${IMG[a.id]}" alt="${a.n}" style="object-position:${POS[a.id]}">`).join('');
+core.innerHTML=A.filter(a=>IMG[a.id]).map((a,i)=>`<img class="hs${i?'':' on'}" src="${IMG[a.id]}" alt="${a.n}" style="object-position:${POS[a.id]}">`).join('');
 const hs=$$('.hs');let hi=0;
 setInterval(()=>{hs[hi].classList.remove('on');hi=(hi+1)%hs.length;hs[hi].classList.add('on')},3200);
 
